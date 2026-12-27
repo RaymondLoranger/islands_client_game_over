@@ -15,11 +15,10 @@ colors = [
 ]
 
 # Log file paths...
-root_dir = File.cwd!()
-debug_path = ~c"#{root_dir}/log/debug.log"
-info_path = ~c"#{root_dir}/log/info.log"
-warning_path = ~c"#{root_dir}/log/warning.log"
-error_path = ~c"#{root_dir}/log/error.log"
+debug_path = ~c"./log/debug.log"
+info_path = ~c"./log/info.log"
+warning_path = ~c"./log/warning.log"
+error_path = ~c"./log/error.log"
 
 formatter =
   Logger.Formatter.new(
@@ -82,5 +81,4 @@ config :file_only_logger, :logger, [
 #     _error -> 80
 #   end
 
-# Changes here require to recompile app :file_only_logger.
-config :file_only_logger, line_length: 80, padding: "\s\s"
+# config :file_only_logger, level: :all, line_length: 80, padding: "\s\s"

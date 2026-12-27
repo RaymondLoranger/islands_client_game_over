@@ -7,7 +7,7 @@ defmodule Islands.Client.GameOver.Message.Other do
   alias Islands.Client.State
 
   @doc """
-  Returns a "game over" message after an unexpected request.
+  Returns a "game over" message for `state` after an unexpected request.
   """
   @spec message(State.t()) :: ANSI.ansilist()
   def message(%State{} = state) do

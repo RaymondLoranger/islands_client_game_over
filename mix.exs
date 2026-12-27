@@ -4,15 +4,23 @@ defmodule Islands.Client.GameOver.MixProject do
   def project do
     [
       app: :islands_client_game_over,
-      version: "0.1.41",
-      elixir: "~> 1.11",
+      version: "0.1.42",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Client Game Over",
       source_url: source_url(),
       description: description(),
       package: package(),
       deps: deps(),
+      docs: docs(),
       dialyzer: [plt_add_apps: [:islands_engine]]
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"]
     ]
   end
 
@@ -21,9 +29,7 @@ defmodule Islands.Client.GameOver.MixProject do
   end
 
   defp description do
-    """
-    Reacts to a "game over" state in the Game of Islands.
-    """
+    ~s(Reacts to a "game over" state in the Game of Islands.)
   end
 
   defp package do
@@ -38,6 +44,7 @@ defmodule Islands.Client.GameOver.MixProject do
   # Run "mix help compile.app" to learn about applications.
   def application do
     [
+      # App `:islands_engine` must run on node `:islands_engine@<hostname>`.
       included_applications: [:islands_engine],
       extra_applications: [:logger]
     ]
@@ -47,7 +54,7 @@ defmodule Islands.Client.GameOver.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.22", only: :dev, runtime: false},
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false},
       {:io_ansi_plus, "~> 0.1"},
       {:islands_client_state, "~> 0.1"},
       {:islands_engine, "~> 0.2"},

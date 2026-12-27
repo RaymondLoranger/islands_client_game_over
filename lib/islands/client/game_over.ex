@@ -17,12 +17,15 @@ defmodule Islands.Client.GameOver do
   Prints a game summary, a message and exits the game.
   """
   @spec exit(State.t(), keyword) :: no_return
-  def exit(%State{} = state, option \\ [end_game: true]) do
+  def exit(%State{} = state, options \\ [end_game: true]) do
     :ok = Tally.summary(state.tally, state.player_id)
     :ok = message(state) |> ANSI.puts()
-    if option[:end_game], do: Engine.end_game(state.game_name)
+
+    if Keyword.get(options, :end_game, true),
+      do: Engine.end_game(state.game_name)
+
     :ok = clear_messages()
-    self() |> Process.exit(:normal)
+    Process.exit(self(), :normal)
   end
 
   ## Private functions
