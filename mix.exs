@@ -4,7 +4,7 @@ defmodule Islands.Client.GameOver.MixProject do
   def project do
     [
       app: :islands_client_game_over,
-      version: "0.1.42",
+      version: "0.1.43",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Client Game Over",
